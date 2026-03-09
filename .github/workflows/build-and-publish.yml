@@ -72,7 +72,7 @@ jobs:
 
       - name: Log in to GHCR
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ vars.GHCR_REGISTRY || 'ghcr.io' }}
           username: ${{ secrets.GHCR_USERNAME || github.actor }}
@@ -80,7 +80,7 @@ jobs:
 
       - name: Log in to GitHub Packages
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ vars.GITHUB_PACKAGES_REGISTRY || 'docker.pkg.github.com' }}
           username: ${{ secrets.GH_PACKAGES_USERNAME || github.actor }}
@@ -88,7 +88,7 @@ jobs:
 
       - name: Log in to Docker Hub
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ vars.DOCKERHUB_REGISTRY || 'docker.io' }}
           username: ${{ secrets.DOCKERHUB_USERNAME }}
